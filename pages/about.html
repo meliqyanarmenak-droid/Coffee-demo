@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О нас — VANTA COFFEE</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <style>
+    .about-hero {
+      position: relative;
+      z-index: 1;
+      padding: 180px 64px 120px;
+      overflow: hidden;
+    }
+
+    .about-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+
+    .about-hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 11vw, 150px);
+      line-height: 0.88;
+      letter-spacing: -2px;
+    }
+
+    .about-hero-title .ghost {
+      -webkit-text-stroke: 2px rgba(204,255,0,0.25);
+      color: transparent;
+    }
+
+    .about-hero-right {
+      padding-bottom: 14px;
+    }
+
+    .about-hero-right p {
+      font-size: clamp(16px, 1.8vw, 22px);
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .about-hero-right p em {
+      font-style: normal;
+      color: var(--text);
+    }
+
+    .stats-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 64px 120px;
+    }
+
+    .stats-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 80px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .stat-item {
+      padding: 48px 40px;
+      background: var(--surface);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .stat-item:first-child { border-radius: 20px 0 0 20px; }
+    .stat-item:last-child  { border-radius: 0 20px 20px 0; }
+
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.5s var(--ease);
+    }
+
+    .stat-item:hover::before { width: 60%; }
+    .stat-item:hover { background: var(--surface-2); }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 5vw, 80px);
+      color: var(--accent);
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .split-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 64px 120px;
+    }
+
+    .split-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+
+    .split-visual {
+      position: relative;
+      min-height: 600px;
+      background: linear-gradient(160deg, #0c1400 0%, #0a0a0a 60%, #0d0500 100%);
+      overflow: hidden;
+    }
+
+    .split-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 50% 40%, rgba(204,255,0,0.1) 0%, transparent 70%);
+      animation: splitGlow 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes splitGlow {
+      0%   { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    .split-visual-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 180px;
+      bottom: -20px;
+      left: -10px;
+      -webkit-text-stroke: 1px rgba(204,255,0,0.05);
+      color: transparent;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .split-year {
+      position: absolute;
+      top: 50px;
+      left: 50px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 5px;
+      color: var(--accent);
+    }
+
+    .split-center-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 1px solid rgba(204,255,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .split-center-badge::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(204,255,0,0.08);
+    }
+
+    .split-center-badge-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .split-center-badge-text {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .split-content {
+      background: var(--surface);
+      padding: 72px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .split-content h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 4.5vw, 70px);
+      line-height: 0.95;
+      letter-spacing: -1px;
+      margin-bottom: 32px;
+    }
+
+    .split-content h2 span { color: var(--accent); }
+
+    .split-content p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .split-content p:last-of-type { margin-bottom: 48px; }
+
+    .values-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 64px 120px;
+    }
+
+    .values-head {
+      margin-bottom: 70px;
+    }
+
+    .values-head h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 7vw, 100px);
+      line-height: 0.9;
+      letter-spacing: -1px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .value-card {
+      padding: 44px 36px;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease), border-color 0.4s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(204,255,0,0.1);
+    }
+
+    .value-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .value-icon {
+      font-size: 36px;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .value-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    .value-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .team-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 64px 140px;
+    }
+
+    .team-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 60px;
+      gap: 40px;
+    }
+
+    .team-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 7vw, 90px);
+      line-height: 0.9;
+      letter-spacing: -1px;
+    }
+
+    .team-desc {
+      max-width: 300px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      padding-bottom: 10px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .team-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.4s var(--ease);
+    }
+
+    .team-card:hover { transform: translateY(-6px); }
+
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(204,255,0,0.15), rgba(204,255,0,0.05));
+      border: 1px solid rgba(204,255,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .team-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .team-role {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1100px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-radius: 0 20px 0 0; }
+      .stat-item:nth-child(3) { border-radius: 0 0 0 20px; }
+      .stat-item:nth-child(1) { border-radius: 20px 0 0 0; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero { padding: 140px 24px 80px; }
+      .about-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .stats-section { padding: 0 24px 80px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:first-child { border-radius: 20px 0 0 0; }
+      .stat-item:nth-child(2) { border-radius: 0 20px 0 0; }
+      .stat-item:nth-child(3) { border-radius: 0 0 0 20px; }
+      .stat-item:last-child { border-radius: 0 0 20px 0; }
+      .split-section { padding: 0 24px 80px; }
+      .split-wrap { grid-template-columns: 1fr; }
+      .split-visual { min-height: 280px; }
+      .values-section { padding: 0 24px 80px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-section { padding: 0 24px 80px; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .team-head { flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blobs">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">VANTA<span class="dot"></span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Главная</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="about.html" class="active">О нас</a></li>
+      <li><a href="contact.html">Контакты</a></li>
+    </ul>
+    <a href="contact.html" class="nav-order">Заказать</a>
+    <button class="hamburger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav">
+    <a href="../index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="contact.html">Контакты</a>
+  </div>
+
+  <section class="about-hero">
+    <div class="about-hero-grid">
+      <div>
+        <span class="section-label reveal">— Наша история</span>
+        <h1 class="about-hero-title reveal d1">
+          МЫ —<br>НЕ<br>
+          <span class="ghost">ПРОСТО</span><br>КОФЕЙНЯ
+        </h1>
+      </div>
+      <div class="about-hero-right reveal-r d2">
+        <p>
+          VANTA — это про <em>иной подход к кофе</em>. Мы верим, что каждая чашка может быть опытом, а не просто напитком.
+        </p>
+        <p>
+          Тёмная концепция — не маркетинг. Это философия: убрать лишнее, оставить суть. Зерно. Вода. Время. Мастерство.
+        </p>
+        <a href="menu.html" class="btn btn-primary">
+          Смотреть меню
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="counter-section" class="stats-section">
+    <div class="stats-divider"></div>
+    <div class="stats-grid">
+      <div class="stat-item reveal d1">
+        <div class="stat-num" data-count="2019" data-suffix="">2019</div>
+        <div class="stat-label">Год основания</div>
+      </div>
+      <div class="stat-item reveal d2">
+        <div class="stat-num" data-count="18" data-suffix="+">0+</div>
+        <div class="stat-label">Сортов кофе</div>
+      </div>
+      <div class="stat-item reveal d3">
+        <div class="stat-num" data-count="12000" data-suffix="+">0+</div>
+        <div class="stat-label">Гостей в месяц</div>
+      </div>
+      <div class="stat-item reveal d4">
+        <div class="stat-num" data-count="7" data-suffix="">0</div>
+        <div class="stat-label">Стран-поставщиков</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split-section">
+    <div class="split-wrap">
+      <div class="split-visual reveal-l">
+        <div class="split-visual-text">V</div>
+        <div class="split-year">EST. 2019</div>
+        <div class="split-center-badge">
+          <div class="split-center-badge-num">5★</div>
+          <div class="split-center-badge-text">Лучшая<br>кофейня</div>
+        </div>
+      </div>
+      <div class="split-content reveal-r d2">
+        <span class="section-label">Философия</span>
+        <h2>КАК МЫ<br><span>ДУМАЕМ</span></h2>
+        <p>
+          Мы начали с вопроса: почему кофейни такие похожие? Везде коричневый, везде "уютно", везде одни и те же рецепты.
+        </p>
+        <p>
+          VANTA появилась как ответ. Тёмная, острая, смелая. Каждое решение — от зерна до посуды — сделано против шаблона.
+        </p>
+        <p>
+          Наши бариста — не продавцы. Это кофейные архитекторы, строящие каждую чашку как произведение.
+        </p>
+        <a href="contact.html" class="btn btn-ghost">Написать нам →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="values-head">
+      <span class="section-label reveal">— Принципы</span>
+      <h2 class="reveal d1">ЧТО НАМ<br>ВАЖНО</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal d1">
+        <div class="value-num">01</div>
+        <span class="value-icon">◈</span>
+        <h3>ПРОИСХОЖДЕНИЕ</h3>
+        <p>Только зерно с прослеживаемым происхождением. Мы знаем имена фермеров, высоту плантации и дату сбора.</p>
+      </div>
+      <div class="value-card reveal d2">
+        <div class="value-num">02</div>
+        <span class="value-icon">◉</span>
+        <h3>СВЕЖАЯ ОБЖАРКА</h3>
+        <p>Зерно обжаривается партнёрскими ростериями раз в неделю. Максимальная свежесть — это не слоган, это график.</p>
+      </div>
+      <div class="value-card reveal d3">
+        <div class="value-num">03</div>
+        <span class="value-icon">◌</span>
+        <h3>ТОЧНАЯ ЭКСТРАКЦИЯ</h3>
+        <p>Каждый эспрессо контролируется по времени, давлению и TDS. Стабильность — основа качества.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team-section">
+    <div class="team-head">
+      <div>
+        <span class="section-label reveal">— Команда</span>
+        <h2 class="team-title reveal d1">ЛЮДИ<br>VANTA</h2>
+      </div>
+      <p class="team-desc reveal-r d2">Четыре специалиста, объединённых одержимостью идеальной чашкой.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal d1">
+        <div class="team-avatar">АК</div>
+        <div class="team-name">АЛЕКС КРАВЦОВ</div>
+        <div class="team-role">Основатель · Head Barista</div>
+      </div>
+      <div class="team-card reveal d2">
+        <div class="team-avatar">МС</div>
+        <div class="team-name">МАРИЯ СТРЕЛА</div>
+        <div class="team-role">Q Grader · Ростер</div>
+      </div>
+      <div class="team-card reveal d3">
+        <div class="team-avatar">ДВ</div>
+        <div class="team-name">ДЕНИС ВОРОНОВ</div>
+        <div class="team-role">Barista · Trainer</div>
+      </div>
+      <div class="team-card reveal d4">
+        <div class="team-avatar">АЛ</div>
+        <div class="team-name">АНИКА ЛЕЙН</div>
+        <div class="team-role">Barista · Recipe Dev</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">VANTA<span>.</span></a>
+        <p>Арт-кофейня будущего. Каждая чашка — это путешествие в тёмную материю вкуса.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="../index.html">Главная</a></li>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Команда</h4>
+        <ul>
+          <li><a href="#">Алекс Кравцов</a></li>
+          <li><a href="#">Мария Стрела</a></li>
+          <li><a href="#">Денис Воронов</a></li>
+          <li><a href="#">Аника Лейн</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="#">Таллин, ул. Виру, 4</a></li>
+          <li><a href="#">Пн–Пт: 08:00–23:00</a></li>
+          <li><a href="#">Сб–Вс: 09:00–24:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 VANTA COFFEE</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Telegram">TG</a>
+        <a href="#" aria-label="VK">VK</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/main.js"></script>
+</body>
+</html>

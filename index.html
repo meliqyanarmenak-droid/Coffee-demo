@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANTA COFFEE — Кофейня будущего</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <style>
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 64px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-glow::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -5%;
+      width: 65vw;
+      height: 65vw;
+      background: radial-gradient(ellipse, rgba(204,255,0,0.07) 0%, transparent 65%);
+      border-radius: 50%;
+      animation: heroGlow 10s ease-in-out infinite alternate;
+    }
+
+    .hero-glow::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: 5%;
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(ellipse, rgba(255,85,0,0.05) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: heroGlow 13s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes heroGlow {
+      0%   { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.08) translate(20px, -20px); }
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 80px 80px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 110px;
+    }
+
+    .hero-parallax {
+      will-change: transform, opacity;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(204,255,0,0.6); }
+      50%       { box-shadow: 0 0 0 10px rgba(204,255,0,0); }
+    }
+
+    .hero-eyebrow-text {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 13vw, 190px);
+      line-height: 0.88;
+      letter-spacing: -1px;
+      margin-bottom: 40px;
+    }
+
+    .hero-title .line-1,
+    .hero-title .line-3 {
+      display: block;
+      color: var(--text);
+    }
+
+    .hero-title .line-2 {
+      display: block;
+      -webkit-text-stroke: 2px var(--accent);
+      color: transparent;
+      position: relative;
+    }
+
+    .hero-title .line-2::after {
+      content: 'COFFEE';
+      position: absolute;
+      left: 0;
+      top: 0;
+      -webkit-text-stroke: 0;
+      color: var(--accent);
+      opacity: 0.08;
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .hero-sub-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.6vw, 19px);
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 360px;
+      line-height: 1.75;
+    }
+
+    .hero-sub em {
+      font-style: normal;
+      color: var(--text);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 48px;
+      right: 64px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 2;
+    }
+
+    .scroll-text {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-track {
+      width: 1px;
+      height: 80px;
+      background: rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-track::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--accent));
+      animation: scrollTrack 2.4s ease-in-out infinite;
+    }
+
+    @keyframes scrollTrack {
+      0%   { top: -100%; }
+      100% { top: 200%; }
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 140px;
+      right: 64px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 1px solid rgba(204,255,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      animation: rotateSlow 15s linear infinite;
+    }
+
+    .hero-badge-inner {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .hero-badge-center {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: rotateSlow 15s linear infinite reverse;
+    }
+
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hits {
+      position: relative;
+      z-index: 1;
+      padding: 140px 64px;
+    }
+
+    .hits-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 80px;
+    }
+
+    .hits-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 7vw, 100px);
+      line-height: 0.92;
+      letter-spacing: -1px;
+    }
+
+    .hits-title span {
+      -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+      color: transparent;
+    }
+
+    .hits-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 340px;
+      justify-self: end;
+    }
+
+    .hits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .hit-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 22px;
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    .hit-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(204,255,0,0.05) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      border-radius: 22px;
+    }
+
+    .hit-card:hover::before { opacity: 1; }
+
+    .hit-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.45), 0 0 50px rgba(204,255,0,0.07);
+      border-color: rgba(204,255,0,0.12);
+    }
+
+    .hit-num {
+      position: absolute;
+      top: -12px;
+      right: 24px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 100px;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hit-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      background: rgba(204,255,0,0.08);
+      border: 1px solid rgba(204,255,0,0.15);
+      border-radius: 100px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+
+    .hit-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .hit-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .hit-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hit-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hit-price sub {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      vertical-align: baseline;
+    }
+
+    .hit-arrow {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.35s ease;
+    }
+
+    .hit-card:hover .hit-arrow {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .atmosphere {
+      position: relative;
+      z-index: 1;
+      padding: 0 64px 140px;
+    }
+
+    .atm-wrap {
+      position: relative;
+      height: 74vh;
+      min-height: 520px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #0c0c0c;
+    }
+
+    .atm-visual {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .atm-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(204,255,0,0.09) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(255,85,0,0.07) 0%, transparent 70%),
+        linear-gradient(160deg, #0c1400 0%, #0a0a0a 45%, #0d0500 100%);
+      animation: atmShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes atmShift {
+      0%   { filter: brightness(0.9); }
+      100% { filter: brightness(1.1); }
+    }
+
+    .atm-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255,255,255,0.01) 50px, rgba(255,255,255,0.01) 51px),
+        repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255,255,255,0.01) 50px, rgba(255,255,255,0.01) 51px);
+    }
+
+    .atm-floating-num {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 280px;
+      line-height: 1;
+      right: -20px;
+      bottom: -40px;
+      -webkit-text-stroke: 1px rgba(204,255,0,0.04);
+      color: transparent;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -10px;
+    }
+
+    .atm-card {
+      position: absolute;
+      bottom: 52px;
+      left: 52px;
+      max-width: 460px;
+      padding: 48px 44px;
+      border-radius: 20px;
+    }
+
+    .atm-card h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 4vw, 58px);
+      letter-spacing: 1px;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    .atm-card h2 span { color: var(--accent); }
+
+    .atm-card p {
+      font-size: 14px;
+      color: rgba(242,237,230,0.6);
+      line-height: 1.85;
+      margin-bottom: 36px;
+    }
+
+    .atm-stats {
+      display: flex;
+      gap: 36px;
+      position: absolute;
+      top: 52px;
+      right: 52px;
+    }
+
+    .atm-stat {
+      text-align: center;
+    }
+
+    .atm-stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 44px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .atm-stat-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      margin-top: 4px;
+    }
+
+    .cta-section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 64px 140px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(204,255,0,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-inner {
+      position: relative;
+    }
+
+    .cta-small {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 11vw, 148px);
+      line-height: 0.88;
+      letter-spacing: -2px;
+      margin-bottom: 52px;
+    }
+
+    .cta-title .ghost {
+      -webkit-text-stroke: 1px rgba(242,237,230,0.15);
+      color: transparent;
+    }
+
+    .cta-btn-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cta-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 1100px) {
+      .hits-grid { grid-template-columns: 1fr 1fr; }
+      .hits-head { grid-template-columns: 1fr; gap: 20px; }
+      .hits-desc { justify-self: start; }
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 0 24px; }
+      .hero-badge { display: none; }
+      .hero-scroll { display: none; }
+      .hits { padding: 80px 24px; }
+      .hits-grid { grid-template-columns: 1fr; }
+      .atmosphere { padding: 0 24px 80px; }
+      .atm-stats { position: static; margin-bottom: 30px; flex-wrap: wrap; gap: 24px; }
+      .atm-card { position: relative; bottom: auto; left: auto; max-width: 100%; padding: 30px; margin: auto; }
+      .atm-wrap { height: auto; }
+      .atm-visual { position: relative; height: 200px; }
+      .cta-section { padding: 80px 24px 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blobs">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">VANTA<span class="dot"></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="pages/menu.html">Меню</a></li>
+      <li><a href="pages/about.html">О нас</a></li>
+      <li><a href="pages/contact.html">Контакты</a></li>
+    </ul>
+    <a href="pages/menu.html" class="nav-order">Заказать</a>
+    <button class="hamburger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav">
+    <a href="index.html">Главная</a>
+    <a href="pages/menu.html">Меню</a>
+    <a href="pages/about.html">О нас</a>
+    <a href="pages/contact.html">Контакты</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-grid-lines"></div>
+
+    <div class="hero-content hero-parallax">
+      <div class="hero-eyebrow reveal">
+        <div class="hero-eyebrow-dot"></div>
+        <span class="hero-eyebrow-text">Открыто сегодня — с 08:00 до 23:00</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line-1 reveal d1">TOMORROW'S</span>
+        <span class="line-2 reveal d2">COFFEE</span>
+        <span class="line-3 reveal d3">TODAY</span>
+      </h1>
+
+      <div class="hero-sub-row">
+        <p class="hero-sub reveal d4">
+          Арт-кофейня нового поколения.<br>
+          <em>Сварено для тех,</em> кто отказывается<br>
+          от обычного.
+        </p>
+        <div class="hero-cta-group reveal d5">
+          <a href="pages/menu.html" class="btn btn-primary">
+            Заказать кофе
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="pages/about.html" class="btn btn-ghost">
+            Узнать больше
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <div class="hero-badge-center"></div>
+      <div class="hero-badge-inner">PREMIUM<br>—<br>CRAFT<br>COFFEE<br>—<br>2024</div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-track"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <section class="hits">
+    <div class="hits-head">
+      <div>
+        <span class="section-label reveal">Хиты сезона</span>
+        <h2 class="hits-title reveal d1">
+          НАШИ<br>
+          <span>ХИТЫ</span>
+        </h2>
+      </div>
+      <p class="hits-desc reveal-r d2">
+        Три позиции, которые заказывают чаще всего. Идеальный баланс вкуса, текстуры и визуальной подачи.
+      </p>
+    </div>
+
+    <div class="hits-grid">
+      <div class="hit-card reveal d1">
+        <div class="hit-num">01</div>
+        <span class="hit-tag">Espresso</span>
+        <h3>VANTA BLACK</h3>
+        <p>Двойной эспрессо из монопроисхождения Эфиопия. Черная смородина, темный шоколад, долгое послевкусие.</p>
+        <div class="hit-footer">
+          <div class="hit-price">250<sub> ₽</sub></div>
+          <a href="pages/menu.html" class="hit-arrow">→</a>
+        </div>
+      </div>
+
+      <div class="hit-card reveal d2">
+        <div class="hit-num">02</div>
+        <span class="hit-tag">Signature</span>
+        <h3>LIME VOLT</h3>
+        <p>Колд-брю с тоником и лаймом, настоянный 18 часов. Свежесть, которой не ждёшь от кофе.</p>
+        <div class="hit-footer">
+          <div class="hit-price">320<sub> ₽</sub></div>
+          <a href="pages/menu.html" class="hit-arrow">→</a>
+        </div>
+      </div>
+
+      <div class="hit-card reveal d3">
+        <div class="hit-num">03</div>
+        <span class="hit-tag">Seasonal</span>
+        <h3>NEON LATTE</h3>
+        <p>Матча + эспрессо + овсяное молоко. Контраст вкусов, визуальный эффект, энергия будущего.</p>
+        <div class="hit-footer">
+          <div class="hit-price">380<sub> ₽</sub></div>
+          <a href="pages/menu.html" class="hit-arrow">→</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="atmosphere">
+    <div class="atm-wrap">
+      <div class="atm-visual"></div>
+      <div class="atm-floating-num">∞</div>
+
+      <div class="atm-stats reveal">
+        <div class="atm-stat">
+          <div class="atm-stat-num">18+</div>
+          <div class="atm-stat-label">Сортов</div>
+        </div>
+        <div class="atm-stat">
+          <div class="atm-stat-num">7</div>
+          <div class="atm-stat-label">Стран</div>
+        </div>
+        <div class="atm-stat">
+          <div class="atm-stat-num">∞</div>
+          <div class="atm-stat-label">Вкусов</div>
+        </div>
+      </div>
+
+      <div class="atm-card glass reveal-l d2">
+        <span class="section-label">Атмосфера</span>
+        <h2>ГДЕ ВРЕМЯ<br><span>ЗАМЕДЛЯЕТСЯ</span></h2>
+        <p>
+          VANTA — пространство, где темнота — это концепция. Глубокий свет, изысканные ароматы, музыка на грани тишины.
+        </p>
+        <a href="pages/about.html" class="btn btn-primary">
+          О пространстве
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <p class="cta-small reveal">— Сегодня особенный день —</p>
+      <h2 class="cta-title reveal d1">
+        ПРИХОДИ<br>
+        <span class="ghost">СЕГОДНЯ</span>
+      </h2>
+      <div class="cta-btn-wrap reveal d2">
+        <a href="pages/contact.html" class="btn btn-primary">
+          Забронировать стол
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <span class="cta-note">Без предоплаты · Отмена в любое время</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">VANTA<span>.</span></a>
+        <p>Арт-кофейня будущего. Каждая чашка — это путешествие в тёмную материю вкуса.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="pages/menu.html">Меню</a></li>
+          <li><a href="pages/about.html">О нас</a></li>
+          <li><a href="pages/contact.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Меню</h4>
+        <ul>
+          <li><a href="pages/menu.html">Эспрессо</a></li>
+          <li><a href="pages/menu.html">Альтернатива</a></li>
+          <li><a href="pages/menu.html">Сезонное</a></li>
+          <li><a href="pages/menu.html">Холодное</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="#">Таллин, ул. Виру, 4</a></li>
+          <li><a href="#">Пн–Пт: 08:00–23:00</a></li>
+          <li><a href="#">Сб–Вс: 09:00–24:00</a></li>
+          <li><a href="pages/contact.html">Написать нам</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 VANTA COFFEE — Кофейня будущего</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Telegram">TG</a>
+        <a href="#" aria-label="VK">VK</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>

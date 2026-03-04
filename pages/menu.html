@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Меню — VANTA COFFEE</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <style>
+    .menu-hero {
+      position: relative;
+      z-index: 1;
+      padding: 180px 64px 80px;
+      overflow: hidden;
+    }
+
+    .menu-hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: -10%;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(ellipse, rgba(204,255,0,0.05) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .menu-hero-content {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .menu-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 14vw, 180px);
+      line-height: 0.88;
+      letter-spacing: -2px;
+    }
+
+    .menu-title .ghost {
+      -webkit-text-stroke: 2px rgba(255,255,255,0.1);
+      color: transparent;
+    }
+
+    .menu-hero-aside {
+      max-width: 280px;
+      padding-bottom: 20px;
+    }
+
+    .menu-hero-aside p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .filter-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 64px 60px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 100px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: none;
+      transition: all 0.35s var(--ease);
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(204,255,0,0.3);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000;
+    }
+
+    .menu-grid-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 64px 140px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .menu-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 20px;
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s var(--ease), box-shadow 0.4s ease, border-color 0.4s ease;
+      cursor: none;
+    }
+
+    .menu-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(204,255,0,0.04) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .menu-item:hover::before { opacity: 1; }
+
+    .menu-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(204,255,0,0.1);
+      border-color: rgba(204,255,0,0.1);
+    }
+
+    .item-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(204,255,0,0.06) 0%, transparent 70%);
+      transform: translate(-50%, -50%) scale(0);
+      border-radius: 50%;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .menu-item:hover .item-glow {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .item-cat {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 4px 10px;
+      background: rgba(204,255,0,0.07);
+      border-radius: 100px;
+      border: 1px solid rgba(204,255,0,0.12);
+    }
+
+    .item-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      padding: 4px 10px;
+      background: rgba(255,85,0,0.08);
+      border-radius: 100px;
+      border: 1px solid rgba(255,85,0,0.15);
+    }
+
+    .item-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
+      color: var(--text);
+      margin: 20px 0 10px;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .item-price {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-price sub {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .item-vol {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .menu-item.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 48px 44px;
+    }
+
+    .featured-tag {
+      grid-column: span 1;
+    }
+
+    .featured-visual {
+      position: relative;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(204,255,0,0.06) 0%, rgba(204,255,0,0.01) 100%);
+      border: 1px solid rgba(204,255,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .featured-visual-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: rgba(204,255,0,0.08);
+      letter-spacing: 4px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .featured-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(204,255,0,0.1);
+      border: 1px solid rgba(204,255,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 1100px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+      .menu-item.featured { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      .menu-hero { padding: 140px 24px 60px; }
+      .filter-section { padding: 0 24px 40px; }
+      .menu-grid-section { padding: 0 24px 80px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-item.featured { grid-column: span 1; grid-template-columns: 1fr; }
+      .featured-visual { height: 120px; }
+      .filter-btn { cursor: pointer; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blobs">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">VANTA<span class="dot"></span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Главная</a></li>
+      <li><a href="menu.html" class="active">Меню</a></li>
+      <li><a href="about.html">О нас</a></li>
+      <li><a href="contact.html">Контакты</a></li>
+    </ul>
+    <a href="contact.html" class="nav-order">Заказать</a>
+    <button class="hamburger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav">
+    <a href="../index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="contact.html">Контакты</a>
+  </div>
+
+  <section class="menu-hero">
+    <div class="menu-hero-content">
+      <div>
+        <span class="section-label reveal">— Полное меню</span>
+        <h1 class="menu-title reveal d1">
+          МЕНЮ<br>
+          <span class="ghost">2024</span>
+        </h1>
+      </div>
+      <div class="menu-hero-aside reveal-r d2">
+        <p>Авторские рецептуры, зерно прямой обжарки, молочные альтернативы. Каждая позиция — отдельная история.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-section">
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="espresso">Эспрессо</button>
+      <button class="filter-btn" data-filter="alternative">Альтернатива</button>
+      <button class="filter-btn" data-filter="cold">Холодное</button>
+      <button class="filter-btn" data-filter="signature">Авторское</button>
+      <button class="filter-btn" data-filter="matcha">Матча</button>
+    </div>
+  </div>
+
+  <section class="menu-grid-section">
+    <div class="menu-grid">
+
+      <div class="menu-item featured reveal" data-category="espresso">
+        <div>
+          <div class="item-head">
+            <span class="item-cat">Espresso</span>
+            <span class="item-badge">Хит</span>
+          </div>
+          <div class="item-name">VANTA BLACK</div>
+          <div class="item-desc">Двойной эспрессо, монопроисхождение Йиргачеффе, Эфиопия. Обжарка light-medium. Черная смородина, темный шоколад, цветочное послевкусие. Экстракция 27 секунд.</div>
+          <div class="item-footer">
+            <div class="item-price">250<sub> ₽</sub></div>
+            <div class="item-vol">60 мл</div>
+          </div>
+        </div>
+        <div class="featured-visual">
+          <div class="featured-visual-text">ESPRESSO</div>
+          <div class="featured-label">LIGHT<br>MEDIUM<br>ROAST</div>
+        </div>
+        <div class="item-glow"></div>
+      </div>
+
+      <div class="menu-item reveal d2" data-category="espresso">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Espresso</span></div>
+        <div class="item-name">RISTRETTO</div>
+        <div class="item-desc">Концентрированный ристретто. Интенсивный, почти твёрдый. Горький апельсин.</div>
+        <div class="item-footer">
+          <div class="item-price">200<sub> ₽</sub></div>
+          <div class="item-vol">25 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d1" data-category="espresso">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Espresso</span></div>
+        <div class="item-name">FLAT WHITE</div>
+        <div class="item-desc">Двойной ристретто, текстурированное молоко. Плотная, кремовая текстура.</div>
+        <div class="item-footer">
+          <div class="item-price">290<sub> ₽</sub></div>
+          <div class="item-vol">160 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d2" data-category="espresso">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Espresso</span></div>
+        <div class="item-name">CAPPUCCINO</div>
+        <div class="item-desc">Классика в исполнении VANTA. Эспрессо + воздушная молочная пена 1:1.</div>
+        <div class="item-footer">
+          <div class="item-price">280<sub> ₽</sub></div>
+          <div class="item-vol">180 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d3" data-category="espresso">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Espresso</span></div>
+        <div class="item-name">CORTADO</div>
+        <div class="item-desc">Эспрессо с небольшим количеством молока. Идеальный баланс без потери силы.</div>
+        <div class="item-footer">
+          <div class="item-price">260<sub> ₽</sub></div>
+          <div class="item-vol">90 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d1" data-category="signature">
+        <div class="item-glow"></div>
+        <div class="item-head">
+          <span class="item-cat">Signature</span>
+          <span class="item-badge">Хит</span>
+        </div>
+        <div class="item-name">LIME VOLT</div>
+        <div class="item-desc">Колд-брю 18ч + тоник + свежевыжатый лайм + сироп агавы. Взрыв вкуса.</div>
+        <div class="item-footer">
+          <div class="item-price">320<sub> ₽</sub></div>
+          <div class="item-vol">250 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d2" data-category="signature">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Signature</span></div>
+        <div class="item-name">ORANGE MIST</div>
+        <div class="item-desc">Эспрессо + апельсиновый сок + карамель. Несочетаемое, которое сочетается.</div>
+        <div class="item-footer">
+          <div class="item-price">350<sub> ₽</sub></div>
+          <div class="item-vol">200 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d3" data-category="signature">
+        <div class="item-glow"></div>
+        <div class="item-head">
+          <span class="item-cat">Signature</span>
+          <span class="item-badge">Новинка</span>
+        </div>
+        <div class="item-name">NEON LATTE</div>
+        <div class="item-desc">Матча + двойной эспрессо + овсяное молоко. Зелёный и чёрный в одном стакане.</div>
+        <div class="item-footer">
+          <div class="item-price">380<sub> ₽</sub></div>
+          <div class="item-vol">300 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d1" data-category="alternative">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Альтернатива</span></div>
+        <div class="item-name">V60 POUR OVER</div>
+        <div class="item-desc">Ручная заварка на V60. Зерно под настроение бариста — ежедневный выбор.</div>
+        <div class="item-footer">
+          <div class="item-price">340<sub> ₽</sub></div>
+          <div class="item-vol">300 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d2" data-category="alternative">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Альтернатива</span></div>
+        <div class="item-name">AEROPRESS</div>
+        <div class="item-desc">Насыщенный, чистый. Аэропресс раскрывает кислотность и фруктовые ноты.</div>
+        <div class="item-footer">
+          <div class="item-price">310<sub> ₽</sub></div>
+          <div class="item-vol">220 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d1" data-category="cold">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Холодное</span></div>
+        <div class="item-name">COLD BREW</div>
+        <div class="item-desc">18 часов холодного настаивания. Без кислотности, мягкий, шоколадный финал.</div>
+        <div class="item-footer">
+          <div class="item-price">290<sub> ₽</sub></div>
+          <div class="item-vol">250 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d2" data-category="cold">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Холодное</span></div>
+        <div class="item-name">ICED LATTE</div>
+        <div class="item-desc">Двойной эспрессо, лёд, холодное молоко по вашему выбору. Быстро, свежо.</div>
+        <div class="item-footer">
+          <div class="item-price">300<sub> ₽</sub></div>
+          <div class="item-vol">350 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d1" data-category="matcha">
+        <div class="item-glow"></div>
+        <div class="item-head"><span class="item-cat">Матча</span></div>
+        <div class="item-name">MATCHA LATTE</div>
+        <div class="item-desc">Церемониальная матча I класса, овсяное молоко. Умами, сладость, спокойствие.</div>
+        <div class="item-footer">
+          <div class="item-price">360<sub> ₽</sub></div>
+          <div class="item-vol">300 мл</div>
+        </div>
+      </div>
+
+      <div class="menu-item reveal d2" data-category="matcha">
+        <div class="item-glow"></div>
+        <div class="item-head">
+          <span class="item-cat">Матча</span>
+          <span class="item-badge">Новинка</span>
+        </div>
+        <div class="item-name">ICED MATCHA</div>
+        <div class="item-desc">Холодная матча с кокосовым молоком и льдом. Тропический покой в стакане.</div>
+        <div class="item-footer">
+          <div class="item-price">370<sub> ₽</sub></div>
+          <div class="item-vol">350 мл</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">VANTA<span>.</span></a>
+        <p>Арт-кофейня будущего. Каждая чашка — это путешествие в тёмную материю вкуса.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="../index.html">Главная</a></li>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Категории</h4>
+        <ul>
+          <li><a href="#">Эспрессо</a></li>
+          <li><a href="#">Альтернатива</a></li>
+          <li><a href="#">Авторское</a></li>
+          <li><a href="#">Холодное</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="#">Таллин, ул. Виру, 4</a></li>
+          <li><a href="#">Пн–Пт: 08:00–23:00</a></li>
+          <li><a href="#">Сб–Вс: 09:00–24:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 VANTA COFFEE</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Telegram">TG</a>
+        <a href="#" aria-label="VK">VK</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/main.js"></script>
+</body>
+</html>

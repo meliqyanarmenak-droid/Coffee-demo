@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — VANTA COFFEE</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <style>
+    .contact-hero {
+      position: relative;
+      z-index: 1;
+      padding: 180px 64px 80px;
+      overflow: hidden;
+    }
+
+    .contact-hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(ellipse, rgba(204,255,0,0.05) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .contact-hero-inner {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .contact-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 13vw, 170px);
+      line-height: 0.88;
+      letter-spacing: -2px;
+    }
+
+    .contact-title .ghost {
+      -webkit-text-stroke: 2px rgba(255,255,255,0.1);
+      color: transparent;
+    }
+
+    .contact-hero-right {
+      max-width: 320px;
+      padding-bottom: 20px;
+    }
+
+    .contact-hero-right p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.85;
+    }
+
+    .contact-main {
+      position: relative;
+      z-index: 1;
+      padding: 40px 64px 140px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-form-wrap {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 28px;
+      padding: 56px 48px;
+    }
+
+    .form-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .form-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .field-wrap {
+      position: relative;
+    }
+
+    .field-label {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: all 0.3s var(--ease);
+      z-index: 1;
+    }
+
+    .field-wrap.focused .field-label,
+    .field-wrap.filled .field-label {
+      top: 8px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 28px 20px 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    textarea.field-input {
+      min-height: 120px;
+      resize: vertical;
+      padding-top: 32px;
+    }
+
+    .field-input:focus {
+      border-color: rgba(204,255,0,0.35);
+      background: rgba(204,255,0,0.02);
+      box-shadow: 0 0 0 4px rgba(204,255,0,0.04), inset 0 0 20px rgba(204,255,0,0.02);
+    }
+
+    .field-wrap.error .field-input {
+      border-color: rgba(255,85,0,0.5);
+    }
+
+    .field-wrap.error .field-label {
+      color: var(--accent-2);
+    }
+
+    .field-error {
+      font-size: 11px;
+      color: var(--accent-2);
+      margin-top: 6px;
+      padding-left: 4px;
+      letter-spacing: 0.5px;
+      min-height: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .submit-btn {
+      position: relative;
+      width: 100%;
+      padding: 20px;
+      background: var(--accent);
+      color: #000;
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 12px;
+      cursor: none;
+      overflow: hidden;
+      transition: all 0.4s var(--ease);
+      margin-top: 8px;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .submit-btn:hover::before {
+      left: 150%;
+    }
+
+    .submit-btn:hover {
+      box-shadow: 0 0 50px rgba(204,255,0,0.55), 0 0 100px rgba(204,255,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    .submit-btn.success {
+      background: #1a2600;
+      color: var(--accent);
+      border: 1px solid rgba(204,255,0,0.3);
+      box-shadow: 0 0 30px rgba(204,255,0,0.2);
+    }
+
+    .btn-text { position: relative; z-index: 1; }
+
+    .contact-info-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .info-block {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 40px 36px;
+    }
+
+    .info-block-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .info-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .info-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(204,255,0,0.06);
+      border: 1px solid rgba(204,255,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-item-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .info-item-text span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .map-block {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .map-visual {
+      position: relative;
+      height: 240px;
+      background: #0c0c0c;
+      overflow: hidden;
+    }
+
+    .map-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(255,255,255,0.025) 30px, rgba(255,255,255,0.025) 31px),
+        repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(255,255,255,0.025) 30px, rgba(255,255,255,0.025) 31px);
+    }
+
+    .map-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 55% 45%, rgba(204,255,0,0.07) 0%, transparent 65%);
+    }
+
+    .map-streets {
+      position: absolute;
+      inset: 0;
+    }
+
+    .map-street-h {
+      position: absolute;
+      height: 2px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 1px;
+    }
+
+    .map-street-v {
+      position: absolute;
+      width: 2px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 1px;
+    }
+
+    .map-pin {
+      position: absolute;
+      top: 44%;
+      left: 52%;
+      transform: translate(-50%, -100%);
+      z-index: 2;
+    }
+
+    .map-pin-dot {
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid #080808;
+      position: relative;
+      z-index: 1;
+    }
+
+    .map-pin-dot::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(204,255,0,0.3);
+      border-radius: 50%;
+      animation: pinPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pinPulse {
+      0%   { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+    }
+
+    .map-pin-line {
+      width: 2px;
+      height: 20px;
+      background: var(--accent);
+      margin: 0 auto;
+    }
+
+    .map-label {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text);
+      z-index: 3;
+    }
+
+    .map-label span { color: var(--accent); }
+
+    .map-footer {
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .map-footer-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .map-footer-text strong {
+      color: var(--text);
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .map-footer a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .map-footer a:hover { opacity: 0.7; }
+
+    @media (max-width: 1100px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .contact-hero { padding: 140px 24px 60px; }
+      .contact-main { padding: 20px 24px 80px; }
+      .contact-form-wrap { padding: 36px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .submit-btn { cursor: pointer; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blobs">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <div class="cursor"></div>
+  <div class="cursor-ring"></div>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">VANTA<span class="dot"></span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Главная</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="about.html">О нас</a></li>
+      <li><a href="contact.html" class="active">Контакты</a></li>
+    </ul>
+    <a href="contact.html" class="nav-order">Заказать</a>
+    <button class="hamburger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav">
+    <a href="../index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="contact.html">Контакты</a>
+  </div>
+
+  <section class="contact-hero">
+    <div class="contact-hero-inner">
+      <div>
+        <span class="section-label reveal">— Связаться с нами</span>
+        <h1 class="contact-title reveal d1">
+          СВЯЖИСЬ<br>
+          <span class="ghost">С НАМИ</span>
+        </h1>
+      </div>
+      <div class="contact-hero-right reveal-r d2">
+        <p>Бронирование столика, вопросы о меню, сотрудничество или просто хочется поговорить о кофе — мы здесь.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-main">
+    <div class="contact-grid">
+
+      <div class="contact-form-wrap reveal-l">
+        <h2 class="form-title">НАПИСАТЬ НАМ</h2>
+        <p class="form-sub">Отвечаем в течение нескольких часов. Обещаем.</p>
+
+        <form class="contact-form">
+          <div class="form-row">
+            <div class="field-wrap">
+              <label class="field-label">Ваше имя</label>
+              <input type="text" class="field-input" data-required>
+              <div class="field-error"></div>
+            </div>
+            <div class="field-wrap">
+              <label class="field-label">Телефон</label>
+              <input type="tel" class="field-input">
+              <div class="field-error"></div>
+            </div>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label">Email адрес</label>
+            <input type="email" class="field-input" data-required>
+            <div class="field-error"></div>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label">Тема сообщения</label>
+            <input type="text" class="field-input" data-required>
+            <div class="field-error"></div>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label">Ваше сообщение</label>
+            <textarea class="field-input" data-required></textarea>
+            <div class="field-error"></div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span class="btn-text">Отправить сообщение</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="contact-info-wrap reveal-r d1">
+        <div class="info-block">
+          <div class="info-block-label">Контактная информация</div>
+          <div class="info-items">
+            <div class="info-item">
+              <div class="info-item-icon">📍</div>
+              <div class="info-item-text">
+                <strong>Адрес</strong>
+                <span>Таллин, ул. Виру 4, 1-й этаж</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-icon">📞</div>
+              <div class="info-item-text">
+                <strong>+372 555 01 23</strong>
+                <span>Звонки и WhatsApp</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-icon">✉️</div>
+              <div class="info-item-text">
+                <strong>hello@vantacoffee.ee</strong>
+                <span>Для партнёрств и прессы</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-icon">🕐</div>
+              <div class="info-item-text">
+                <strong>Пн–Пт: 08:00–23:00</strong>
+                <span>Сб–Вс: 09:00–24:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-block reveal d2">
+          <div class="map-visual">
+            <div class="map-streets">
+              <div class="map-street-h" style="top:30%;left:0;right:0;"></div>
+              <div class="map-street-h" style="top:55%;left:0;right:0;height:4px;background:rgba(255,255,255,0.1);"></div>
+              <div class="map-street-h" style="top:75%;left:0;right:0;"></div>
+              <div class="map-street-v" style="left:25%;top:0;bottom:0;"></div>
+              <div class="map-street-v" style="left:50%;top:0;bottom:0;width:4px;background:rgba(255,255,255,0.1);"></div>
+              <div class="map-street-v" style="left:75%;top:0;bottom:0;"></div>
+            </div>
+            <div class="map-pin">
+              <div class="map-pin-dot"></div>
+              <div class="map-pin-line"></div>
+            </div>
+            <div class="map-label">VANTA <span>●</span> Viru 4</div>
+          </div>
+          <div class="map-footer">
+            <div class="map-footer-text">
+              <strong>Таллин Олд Таун</strong>
+              ул. Виру, 4 · 1-й этаж
+            </div>
+            <a href="#">Маршрут →</a>
+          </div>
+        </div>
+
+        <div class="info-block reveal d3">
+          <div class="info-block-label">Мы в сети</div>
+          <div class="socials" style="justify-content:flex-start; margin-top:4px;">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Telegram">TG</a>
+            <a href="#" aria-label="VK">VK</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">VANTA<span>.</span></a>
+        <p>Арт-кофейня будущего. Каждая чашка — это путешествие в тёмную материю вкуса.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="../index.html">Главная</a></li>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a href="about.html">О нас</a></li>
+          <li><a href="contact.html">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Меню</h4>
+        <ul>
+          <li><a href="menu.html">Эспрессо</a></li>
+          <li><a href="menu.html">Альтернатива</a></li>
+          <li><a href="menu.html">Авторское</a></li>
+          <li><a href="menu.html">Холодное</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="#">Таллин, ул. Виру, 4</a></li>
+          <li><a href="#">Пн–Пт: 08:00–23:00</a></li>
+          <li><a href="#">Сб–Вс: 09:00–24:00</a></li>
+          <li><a href="#">hello@vantacoffee.ee</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 VANTA COFFEE</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Telegram">TG</a>
+        <a href="#" aria-label="VK">VK</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/main.js"></script>
+</body>
+</html>
